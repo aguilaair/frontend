@@ -217,8 +217,8 @@ export class HaDrawer extends LitElement {
     const closeByDistance =
       drawerWidth > 0 &&
       (this.direction === "rtl"
-        ? result.delta > 0 && Math.abs(result.delta) > drawerWidth * 0.5
-        : result.delta < 0 && Math.abs(result.delta) > drawerWidth * 0.5);
+        ? result.delta < 0 && Math.abs(result.delta) > drawerWidth * 0.5
+        : result.delta > 0 && Math.abs(result.delta) > drawerWidth * 0.5);
 
     if (closeByDistance) {
       this._closeModalDrawer();
