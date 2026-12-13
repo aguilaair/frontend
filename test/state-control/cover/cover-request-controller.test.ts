@@ -50,6 +50,24 @@ describe("CoverRequestController", () => {
     expect(controller.request).toBeUndefined();
   });
 
+  it("only clears the request when its own command fails", () => {
+    const cover = positionCover("open", 60);
+    const first = controller.commandSent(
+      { mode: "position", action: "set", value: 30 },
+      cover
+    );
+    const second = controller.commandSent(
+      { mode: "position", action: "set", value: 70 },
+      cover
+    );
+
+    controller.commandFailed(first);
+    expect(controller.request).toEqual({ mode: "position", value: 70 });
+
+    controller.commandFailed(second);
+    expect(controller.request).toBeUndefined();
+  });
+
   it("has no request when the cover is already at the value", () => {
     controller.commandSent(
       { mode: "position", action: "close" },

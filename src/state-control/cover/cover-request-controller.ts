@@ -51,13 +51,16 @@ export class CoverRequestController {
     this._setRequest(undefined);
   }
 
-  public commandSent(command: CoverCommand, stateObj: CoverEntity): void {
+  public commandSent(
+    command: CoverCommand,
+    stateObj: CoverEntity
+  ): CoverRequest | undefined {
     const { mode } = command;
     if (command.action === "stop") {
       if (this._request?.mode === mode) {
         this._setRequest(undefined);
       }
-      return;
+      return undefined;
     }
     const value =
       command.action === "set"
@@ -66,6 +69,13 @@ export class CoverRequestController {
     const startValue = roundedCurrentValue(stateObj, mode);
     this._setRequest(startValue === value ? undefined : { mode, value });
     this._startValue = startValue;
+    return this._request;
+  }
+
+  public commandFailed(request: CoverRequest | undefined): void {
+    if (request && request === this._request) {
+      this.clear();
+    }
   }
 
   public stateChanged(stateObj: CoverEntity): void {

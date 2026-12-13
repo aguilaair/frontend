@@ -89,14 +89,14 @@ class MoreInfoCover extends LitElement {
     ev.stopPropagation();
     const stateObj = this.stateObj!;
     const command = ev.detail;
+    const request = this._requests.commandSent(command, stateObj);
     this._api
       .callService(
         "cover",
         coverCommandService(command),
         coverCommandData(stateObj, command)
       )
-      .catch(() => this._requests.clear());
-    this._requests.commandSent(command, stateObj);
+      .catch(() => this._requests.commandFailed(request));
   }
 
   private _handleDrag(ev: HASSDomEvent<HASSDomEvents["cover-drag-changed"]>) {
